@@ -44,7 +44,6 @@ import jakarta.mail.Transport;
 import jakarta.mail.internet.AddressException;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeUtility;
-import jakarta.mail.internet.ParseException;
 
 public class MailUtility {
 
@@ -277,9 +276,9 @@ public class MailUtility {
         }
         if (value.matches("^=\\?.*\\?[bBqQ]\\?.*\\?=$")) {
             try {
-                return MimeUtility.decodeWord(value);
+                return MimeUtility.decodeText(value);
             }
-            catch (ParseException | UnsupportedEncodingException e) {
+            catch (UnsupportedEncodingException e) {
                 return value;
             }
         }
