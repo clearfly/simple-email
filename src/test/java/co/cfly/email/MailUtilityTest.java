@@ -135,4 +135,16 @@ public class MailUtilityTest {
             Assert.assertEquals(0, emailMessage.getAttachments().size());
         }
     }
+
+    @Test
+    public void decodeStringMultiEncodedWordWindows1252() {
+        // Sanitized version of the problematic filename style:
+        // multiple RFC 2047 encoded-words + Windows-1252 =92 (’)
+        String encoded = "=?Windows-1252?Q?4_-_Certification_of_Health_Care_Provider_for_Employee?= "
+                + "=?Windows-1252?Q?=92s_Serious_Health_Condition_under_the_Family_and_Medical_Leave_Act.pdf?=";
+
+        String expected = "4 - Certification of Health Care Provider for Employee’s Serious Health Condition under the Family and Medical Leave Act.pdf";
+
+        Assert.assertEquals(expected, MailUtility.decodeString(encoded));
+    }
 }
